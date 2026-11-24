@@ -8,6 +8,23 @@ require 'plumbum/dependencies'
 
 module Plumbum::Dependencies
   # Utility wrapping filesystem operations.
+  #
+  # @example Reading From A File
+  #   file_system.read_file('greeting.txt')
+  #   #=> the contents of "greeting.txt"
+  #
+  # @example Writing To A File
+  #   file_system.write_file('greeting.txt', 'Greetings, programs!')
+  #   #=> replaces the contents of "greeting.txt" with "Greetings, programs!"
+  #
+  # @example Listing Files
+  #   # Iterates over the files matching the given pattern.
+  #   file_system.each_file('*.txt') do |file_path|
+  #     # Do something.
+  #   end
+  #
+  # @example Setting The Root Path
+  #   file_system = Plumbum::Dependencies::FileSystem.new('./tmp')
   class FileSystem # rubocop:disable Metrics/ClassLength
     # Abstract class for exceptions raised by failing file system operations.
     class FileError < StandardError; end

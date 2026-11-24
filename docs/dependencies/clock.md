@@ -11,7 +11,7 @@ breadcrumbs:
 The [Clock](./clock) dependency wraps Ruby's native time functionality.
 
 ```ruby
-clock = Plumbum::Clock.new
+clock = Plumbum::Dependencies::Clock.new
 
 clock.get_time
 #=> an instance of Time with the current time in UTC.
@@ -21,6 +21,8 @@ clock.measure do
 end
 #=> approximately 1.0
 ```
+
+For a full list of methods defined by the `Clock` dependency, see the [Reference docs](../reference/plumbum/dependencies/clock).
 
 ## Contents
 

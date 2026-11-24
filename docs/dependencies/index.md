@@ -92,7 +92,7 @@ Beyond testing, using the standard dependencies as an abstraction layer allows y
 The [Clock](./clock) dependency wraps Ruby's native time functionality.
 
 ```ruby
-clock = Plumbum::Clock.new
+clock = Plumbum::Dependencies::Clock.new
 
 clock.get_time
 #=> an instance of Time with the current time in UTC.
@@ -109,7 +109,21 @@ end
 
 The [FileSystem](./file-system) dependency wraps operations on the file system, such as reading from or writing to files.
 
-> @todo
+```ruby
+file_system = Plumbum::Dependencies::Clock.new(root_path: Dir.pwd)
+text_files  = file_system.each_file('**/*.txt')
+#=> an Enumerator over the matching files.
+
+text_files.each.with_object(+'') do |file_path, report|
+  file_size = file_system.read_file(file_path).length
+
+  report << "#{file_path}: #{file_size}\n"
+end
+#=> returns a String containing the size of each matching file.
+
+text_files.write_file('report.txt', report)
+#=> overwrites the contents of "report.txt" with the generated String.
+```
 
 [Back To Top](#)
 
