@@ -131,7 +131,28 @@ text_files.write_file('report.txt', report)
 
 The [ShellCommand](./shell-command) dependency wraps running shell commands and capturing output.
 
-> @todo
+```ruby
+shell_command = Plumbum::Dependencies::ShellCommand.new
+
+# Run A Shell Command And Capture Output
+result = shell_command.capture('bundler-audit')
+# Runs the `bundler-audit` command and captures the STDERR and STDOUT
+# output streams.
+
+result.class
+#=> Cuprum::Result
+result.success?
+#=> true
+
+result.value.class
+#=> Plumbum::Dependencies::ShellCommand::CapturedOutput
+result.value.status.exitstatus
+#=> 0  The status code returned by the command.
+result.value.error
+#=> The captured STDERR output.
+result.value.output
+#=> The captured STDOUT output.
+```
 
 [Back To Top](#)
 

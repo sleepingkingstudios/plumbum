@@ -6,7 +6,55 @@ require 'plumbum/dependencies'
 require 'plumbum/errors/shell_command_failure'
 
 module Plumbum::Dependencies
-  # Utility wrapper for running system command and capturing output.
+  # Utility wrapper for running shell commands and capturing output.
+  #
+  # @example Run A Shell Command
+  #   result = shell_command.call('bundler-audit')
+  #   # Runs the `bundler-audit` command. The shell command outputs to STDOUT
+  #   # and STDERR as normal.
+  #
+  #   result.class
+  #   #=> Cuprum::Result
+  #   result.success?
+  #   #=> true
+  #
+  # @example Run A Shell Command With Custom Environment
+  #   directory = './install'
+  #   arguments = [directory]
+  #
+  #   shell_command.call('bundler-audit', arguments:)
+  #   # Runs the `bundler-audit ./install` command.
+  #
+  # @example Run A Shell Command With Options
+  #   options = { format: :json, quiet: true }
+  #
+  #   shell_command.call('bundler-audit', options:)
+  #   # Runs the `bundler-audit --format=json --quiet` command.
+  #
+  # @example Run A Shell Command With Custom Environment
+  #   environment = { bundle_gemfile: 'gemfiles/extras.gemfile'}
+  #
+  #   shell_command.call('bundler-audit', environment:)
+  #   # Runs the `BUNDLE_GEMFILE=gemfiles/extras.gemfile bundler-audit` command.
+  #
+  # @example Run A Shell Command And Capture Output
+  #   result = shell_command.capture('bundler-audit')
+  #   # Runs the `bundler-audit` command and captures the STDERR and STDOUT
+  #   # output streams.
+  #
+  #   result.class
+  #   #=> Cuprum::Result
+  #   result.success?
+  #   #=> true
+  #
+  #   result.value.class
+  #   #=> Plumbum::Dependencies::ShellCommand::CapturedOutput
+  #   result.value.status.exitstatus
+  #   #=> 0 # The status code returned by the command.
+  #   result.value.error
+  #   #=> The captured STDERR output.
+  #   result.value.output
+  #   #=> The captured STDOUT output.
   class ShellCommand
     # Data object representing the captured output and status of a process.
     CapturedOutput = Data.define(:error, :output, :status) do
@@ -16,7 +64,7 @@ module Plumbum::Dependencies
     end
 
     # @overload capture(command,.arguments: [], environment: {}, options: {})
-    #   Executes the system command and returns the captured output.
+    #   Executes the shell command and returns the captured output.
     #
     #   @param command [String] the command to run.
     #   @param arguments [Array<String>] command-line flags or arguments to pass
@@ -45,7 +93,7 @@ module Plumbum::Dependencies
     end
 
     # @overload spawn(command, arguments: [], enviroment:, options: {})
-    #   Spawns a process to run the system command.
+    #   Spawns a process to run the shell command.
     #
     #   @param command [String] the command to run.
     #   @param arguments [Array<String>] command-line flags or arguments to pass

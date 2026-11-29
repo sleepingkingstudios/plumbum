@@ -19,6 +19,8 @@ As an example, consider a data repository. From a query object's perspective, th
 
 Plumbum solves this problem by decoupling the *source* of the dependency from how the dependency is *used*. We start by defining a provider - in this case, let's call it a `RepositoryProvider`. We can initialize the provider with a different *value* in different environments - for example, using static fixtures in the test environment. Inside our query class, then, we declare a *dependency* on a `#repository` value. We also declare a *provider* relationship with our defined `RepositoryProvider`. And that's it - when we call `query.repository`, Plumbum resolves that dependency to the provider. Want to inject a different dependency value in a specific test? Include `Plumbum::Parameters` and you can provide dependencies by passing them in as constructor parameters.
 
+In addition, Plumbum defines some standard dependencies to make it easier to develop and test projects that make use of certain side effects, such as accessing the file system or reading from and writing to the standard IO streams. For more information on standard dependencies, see the <a href="https://www.sleepingkingstudios.com/plumbum/dependencies" target="_blank">Documentation</a>.
+
 ## Why Plumbum?
 
 Plumbum was designed to solve a specific problem: decoupling the *definition* from the *use* of dependent objects and functions. You should use Plumbum when:
