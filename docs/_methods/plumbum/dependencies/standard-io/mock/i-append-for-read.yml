@@ -1,0 +1,23 @@
+---
+name: Plumbum::Dependencies::StandardIo::Mock#append_for_read
+parent_path: plumbum/dependencies/standard-io/mock
+signature: append_for_read(*messages)
+slug: append-for-read
+constructor: false
+data_path: plumbum/dependencies/standard-io/mock/i-append-for-read
+params:
+- description: |-
+    the messages to append. Will be appended
+    to the stream in the provided order.
+  name: messages
+  type:
+  - name: Array
+    items:
+    - name: String
+returns:
+- description: ''
+  type:
+  - name: self
+short_description: Utility method for appending readable data to the input stream.
+version: "*"
+checksum: HzxUAqlCwMfahrrL1QLHkQ==

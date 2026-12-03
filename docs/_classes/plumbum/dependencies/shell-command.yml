@@ -1,0 +1,80 @@
+---
+name: Plumbum::Dependencies::ShellCommand
+slug: shell-command
+type: class
+files:
+- lib/plumbum/dependencies/shell_command.rb
+parent_path: plumbum/dependencies
+short_description: Utility wrapper for running shell commands and capturing output.
+defined_classes:
+- name: CapturedOutput
+  slug: captured-output
+- name: Mock
+  slug: mock
+instance_methods:
+- name: capture
+  path: plumbum/dependencies/shell-command/i-capture
+  slug: capture
+  inherited: false
+- name: spawn
+  path: plumbum/dependencies/shell-command/i-spawn
+  slug: spawn
+  inherited: false
+data_path: plumbum/dependencies/shell-command
+metadata:
+  examples:
+  - name: Run A Shell Command
+    text: |-
+      result = shell_command.call('bundler-audit')
+      # Runs the `bundler-audit` command. The shell command outputs to STDOUT
+      # and STDERR as normal.
+
+      result.class
+      #=> Cuprum::Result
+      result.success?
+      #=> true
+  - name: Run A Shell Command With Custom Environment
+    text: |-
+      directory = './install'
+      arguments = [directory]
+
+      shell_command.call('bundler-audit', arguments:)
+      # Runs the `bundler-audit ./install` command.
+  - name: Run A Shell Command With Options
+    text: |-
+      options = { format: :json, quiet: true }
+
+      shell_command.call('bundler-audit', options:)
+      # Runs the `bundler-audit --format=json --quiet` command.
+  - name: Run A Shell Command With Custom Environment
+    text: |-
+      environment = { bundle_gemfile: 'gemfiles/extras.gemfile'}
+
+      shell_command.call('bundler-audit', environment:)
+      # Runs the `BUNDLE_GEMFILE=gemfiles/extras.gemfile bundler-audit` command.
+  - name: Run A Shell Command And Capture Output
+    text: |-
+      result = shell_command.capture('bundler-audit')
+      # Runs the `bundler-audit` command and captures the STDERR and STDOUT
+      # output streams.
+
+      result.class
+      #=> Cuprum::Result
+      result.success?
+      #=> true
+
+      result.value.class
+      #=> Plumbum::Dependencies::ShellCommand::CapturedOutput
+      result.value.status.exitstatus
+      #=> 0 # The status code returned by the command.
+      result.value.error
+      #=> The captured STDERR output.
+      result.value.output
+      #=> The captured STDOUT output.
+constructor: false
+direct_subclasses:
+- name: Plumbum::Dependencies::ShellCommand::Mock
+  slug: mock
+  path: plumbum/dependencies/shell-command/mock
+version: "*"
+checksum: bHwASOyEeJ3sS3X50/MTFA==

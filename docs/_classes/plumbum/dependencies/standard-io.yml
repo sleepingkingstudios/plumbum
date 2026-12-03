@@ -1,0 +1,47 @@
+---
+name: Plumbum::Dependencies::StandardIo
+slug: standard-io
+type: class
+files:
+- lib/plumbum/dependencies/standard_io.rb
+parent_path: plumbum/dependencies
+short_description: Utility wrapping standard input, output, and error IO streams.
+defined_classes:
+- name: Mock
+  slug: mock
+instance_methods:
+- name: initialize
+  path: plumbum/dependencies/standard-io/i-initialize
+  slug: initialize
+  inherited: false
+  constructor: true
+- name: read_input
+  path: plumbum/dependencies/standard-io/i-read-input
+  slug: read-input
+  inherited: false
+- name: write_error
+  path: plumbum/dependencies/standard-io/i-write-error
+  slug: write-error
+  inherited: false
+- name: write_output
+  path: plumbum/dependencies/standard-io/i-write-output
+  slug: write-output
+  inherited: false
+data_path: plumbum/dependencies/standard-io
+metadata:
+  examples:
+  - name: Reading from STDIN
+    text: input = standard_io.read_input
+  - name: Writing to STDOUT
+    text: |-
+      standard_io.write_output('Enter your name:')
+      standard_io.write_output('> ', newline: false)
+  - name: Writing to STDERR
+    text: standard_io.write_error('Please input a valid name.')
+constructor: true
+direct_subclasses:
+- name: Plumbum::Dependencies::StandardIo::Mock
+  slug: mock
+  path: plumbum/dependencies/standard-io/mock
+version: "*"
+checksum: Y+IYKWiGOoHB2gORS7GxQQ==
