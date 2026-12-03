@@ -8,7 +8,7 @@ breadcrumbs:
 
 # FileSystem Dependency
 
-The [FileSystem](./file-system) dependency wraps Ruby's native time functionality.
+The `FileSystem` dependency wraps Ruby's native time functionality.
 
 ```ruby
 file_system = Plumbum::Dependencies::FileSystem.new

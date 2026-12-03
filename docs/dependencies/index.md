@@ -160,7 +160,18 @@ result.value.output
 
 The [StandardIo](./standard-io) dependency wraps the standard input, output, and error IO streams.
 
-> @todo
+```ruby
+standard_io = Plumbum::Dependencies::StandardIo.new
+
+standard_io.write_output('Enter your name:')
+standard_io.write_output('> ', newline: false)
+
+name = standard_io.read_input.strip
+
+if name.empty?
+  standard_io.write_error('Please enter a valid name.')
+end
+```
 
 [Back To Top](#)
 

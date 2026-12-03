@@ -8,7 +8,7 @@ breadcrumbs:
 
 # ShellCommand Dependency
 
-The [ShellCommand](./file-system) dependency runs shell commands and captures their output.
+The `ShellCommand` dependency runs shell commands and captures their output.
 
 ```ruby
 shell_command = Plumbum::Dependencies::ShellCommand.new

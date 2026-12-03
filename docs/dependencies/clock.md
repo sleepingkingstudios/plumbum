@@ -8,7 +8,7 @@ breadcrumbs:
 
 # Clock Dependency
 
-The [Clock](./clock) dependency wraps Ruby's native time functionality.
+The `Clock` dependency wraps Ruby's native time functionality.
 
 ```ruby
 clock = Plumbum::Dependencies::Clock.new
