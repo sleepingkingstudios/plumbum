@@ -3,40 +3,6 @@
 require 'plumbum/rspec/stub_provider'
 
 RSpec.describe Plumbum::RSpec::StubProvider do
-  deferred_examples 'should stub the provider value' do
-    it 'should not change provider.get for other keys', :aggregate_failures do
-      stub_provider(provider, key, value)
-
-      expect(provider.get('invalid')).to be nil
-      expect(provider.get(:invalid)).to be nil
-      expect(provider.get('secret')).to be provider.values['secret']
-      expect(provider.get(:secret)).to be provider.values['secret']
-    end
-
-    it 'should not change provider.has? for other keys', :aggregate_failures do
-      stub_provider(provider, key, value)
-
-      expect(provider.has?('invalid')).to be false
-      expect(provider.has?(:invalid)).to be false
-      expect(provider.has?('secret')).to be true
-      expect(provider.has?(:secret)).to be true
-    end
-
-    it 'should stub provider.get for the key', :aggregate_failures do
-      stub_provider(provider, key, value)
-
-      expect(provider.get(key.to_s)).to be value
-      expect(provider.get(key.to_sym)).to be value
-    end
-
-    it 'should stub provider.has? for the key', :aggregate_failures do
-      stub_provider(provider, key, value)
-
-      expect(provider.has?(key.to_s)).to be value != Plumbum::UNDEFINED
-      expect(provider.has?(key.to_sym)).to be value != Plumbum::UNDEFINED
-    end
-  end
-
   let(:example_group) { self.class }
   let(:example)       { self }
   let(:values) do
@@ -68,7 +34,13 @@ RSpec.describe Plumbum::RSpec::StubProvider do
       allow(example).to receive(:stub_provider)
     end
 
-    it { expect(example_group).to respond_to(:stub_provider).with(3).arguments }
+    it 'should define the class method' do
+      expect(example_group)
+        .to respond_to(:stub_provider)
+        .with(2..3)
+        .arguments
+        .and_a_block
+    end
 
     it 'should set a before hook' do
       allow(example_group).to receive(:before)
@@ -91,15 +63,82 @@ RSpec.describe Plumbum::RSpec::StubProvider do
         .to have_received(:stub_provider)
         .with(provider, key, value)
     end
+
+    describe 'with a block' do
+      let(:value) { ->(_key) { Object.new.freeze } }
+
+      it 'should delegate to the example' do
+        hook = nil
+
+        allow(example_group).to receive(:before) { |_, &block| hook = block }
+
+        example_group.stub_provider(Spec::ExampleProvider, key, &value)
+
+        instance_exec(&hook)
+
+        expect(example)
+          .to have_received(:stub_provider)
+          .with(provider, key, &value)
+      end
+    end
   end
 
   describe '#stub_provider' do
     include Plumbum::RSpec::StubProvider # rubocop:disable RSpec/DescribedClass
 
-    let(:key)   { 'option' }
-    let(:value) { Object.new.freeze }
+    deferred_examples 'should stub the provider value' do
+      it 'should not change provider.get for other keys', :aggregate_failures do
+        stub_provider_value
 
-    it { expect(example).to respond_to(:stub_provider).with(3).arguments }
+        expect(provider.get('invalid')).to be nil
+        expect(provider.get(:invalid)).to be nil
+        expect(provider.get('secret')).to be provider.values['secret']
+        expect(provider.get(:secret)).to be provider.values['secret']
+      end
+
+      it 'should not change provider.has? for other keys', :aggregate_failures \
+      do
+        stub_provider_value
+
+        expect(provider.has?('invalid')).to be false
+        expect(provider.has?(:invalid)).to be false
+        expect(provider.has?('secret')).to be true
+        expect(provider.has?(:secret)).to be true
+      end
+
+      it 'should stub provider.get for the key', :aggregate_failures do
+        stub_provider_value
+
+        expect(provider.get(key.to_s)).to be expected
+        expect(provider.get(key.to_sym)).to be expected
+      end
+
+      it 'should stub provider.has? for the key', :aggregate_failures do
+        stub_provider_value
+
+        expect(provider.has?(key.to_s)).to be value != Plumbum::UNDEFINED
+        expect(provider.has?(key.to_sym)).to be value != Plumbum::UNDEFINED
+      end
+    end
+
+    let(:key)      { 'option' }
+    let(:value)    { Object.new.freeze }
+    let(:expected) { value }
+
+    define_method :stub_provider_value do
+      if value.is_a?(Proc)
+        stub_provider(provider, key, &value)
+      else
+        stub_provider(provider, key, value)
+      end
+    end
+
+    it 'should define the method' do
+      expect(example)
+        .to respond_to(:stub_provider)
+        .with(2..3).arguments
+        .and_a_block
+    end
 
     describe 'with key: nil' do
       let(:error_message) do
@@ -194,6 +233,13 @@ RSpec.describe Plumbum::RSpec::StubProvider do
 
       include_deferred 'should stub the provider value'
 
+      describe 'with a block' do
+        let(:expected) { Object.new.freeze }
+        let(:value)    { ->(_key) { expected } }
+
+        include_deferred 'should stub the provider value'
+      end
+
       describe 'with value: undefined' do
         let(:value) { Plumbum::UNDEFINED }
 
@@ -232,6 +278,13 @@ RSpec.describe Plumbum::RSpec::StubProvider do
       let(:key) { :option }
 
       include_deferred 'should stub the provider value'
+
+      describe 'with a block' do
+        let(:expected) { Object.new.freeze }
+        let(:value)    { ->(_key) { expected } }
+
+        include_deferred 'should stub the provider value'
+      end
 
       describe 'with value: undefined' do
         let(:value) { Plumbum::UNDEFINED }
