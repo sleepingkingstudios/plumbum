@@ -77,10 +77,28 @@ instance_methods:
   slug: write-file
   inherited: false
 data_path: plumbum/dependencies/file-system
+metadata:
+  examples:
+  - name: Reading From A File
+    text: |-
+      file_system.read_file('greeting.txt')
+      #=> the contents of "greeting.txt"
+  - name: Writing To A File
+    text: |-
+      file_system.write_file('greeting.txt', 'Greetings, programs!')
+      #=> replaces the contents of "greeting.txt" with "Greetings, programs!"
+  - name: Listing Files
+    text: |-
+      # Iterates over the files matching the given pattern.
+      file_system.each_file('*.txt') do |file_path|
+        # Do something.
+      end
+  - name: Setting The Root Path
+    text: file_system = Plumbum::Dependencies::FileSystem.new('./tmp')
 constructor: true
 direct_subclasses:
 - name: Plumbum::Dependencies::FileSystem::Mock
   slug: mock
   path: plumbum/dependencies/file-system/mock
 version: "*"
-checksum: l7qTaYIP4EGtn8lEtkvaRw==
+checksum: 7iZ32DSDmUasPeeCSFnhbg==

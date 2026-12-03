@@ -4,17 +4,17 @@ require 'plumbum/dependencies'
 
 module Plumbum::Dependencies
   # Utility wrapping standard input, output, and error IO streams.
+  #
+  # @example Reading from STDIN
+  #   input = standard_io.read_input
+  #
+  # @example Writing to STDOUT
+  #   standard_io.write_output('Enter your name:')
+  #   standard_io.write_output('> ', newline: false)
+  #
+  # @example Writing to STDERR
+  #   standard_io.write_error('Please input a valid name.')
   class StandardIo
-    ANSI_COLORS = {
-      'black'  => 0,
-      'blue'   => 34,
-      'green'  => 32,
-      'purple' => 35,
-      'red'    => 31,
-      'yellow' => 33
-    }.freeze
-    private_constant :ANSI_COLORS
-
     # @param error_stream [IO] the error stream. Defaults to $stderr.
     # @param input_stream [IO] the input stream. Defaults to $stdin.
     # @param output_stream [IO] the output stream. Defaulst to $stdout.
@@ -26,20 +26,6 @@ module Plumbum::Dependencies
       @lazy_error_stream  = error_stream
       @lazy_input_stream  = input_stream
       @lazy_output_stream = output_stream
-    end
-
-    # Wraps the text in an ANSI color escape code.
-    #
-    # @param text [String] the text to colorize.
-    # @param color [String] the color to apply.
-    #
-    # @return [String] the colorized string.
-    #
-    # @raise [KeyError] if the requested color does not have an escape code.
-    def color(text, color)
-      color_code = ANSI_COLORS.fetch(color.to_s)
-
-      "\e[#{color_code}m#{text}\e[0m"
     end
 
     # Requests a newline-terminated string from the input stream.

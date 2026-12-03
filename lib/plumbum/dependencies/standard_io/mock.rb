@@ -7,30 +7,6 @@ require 'plumbum/dependencies/standard_io'
 module Plumbum::Dependencies
   # Mock implementation of StandardIo for testing purposes.
   class StandardIo::Mock < Plumbum::Dependencies::StandardIo
-    # @overload append_for_read(*messages, io:)
-    #   Utility method for appending readable data to a StringIO stream.
-    #
-    #   @param messages [Array<String>] the messages to append. Will be appended
-    #     to the stream in the provided order.
-    #   @param io [IO] the io stream to append.
-    #
-    #   @return [IO] the io stream.
-    def self.append_for_read(*messages, io:)
-      total_length = 0
-
-      messages.each do |message|
-        message += "\n" unless message.end_with?("\n")
-
-        io.print(message)
-
-        total_length += message.length
-      end
-
-      io.pos -= total_length
-
-      io
-    end
-
     # @param error_stream [IO] the error stream. Defaults to an instance of
     #   StringIO.
     # @param input_stream [IO] the input stream. Defaults to an instance of
@@ -49,6 +25,28 @@ module Plumbum::Dependencies
 
     # @return [IO] a combined input/output stream representing all IO activity.
     attr_reader :combined_stream
+
+    # Utility method for appending readable data to the input stream.
+    #
+    # @param messages [Array<String>] the messages to append. Will be appended
+    #   to the stream in the provided order.
+    #
+    # @return [self]
+    def append_for_read(*messages)
+      total_length = 0
+
+      messages.each do |message|
+        message += "\n" unless message.end_with?("\n")
+
+        input_stream.print(message)
+
+        total_length += message.length
+      end
+
+      input_stream.pos -= total_length
+
+      self
+    end
 
     # @return [IO] the error stream
     def error_stream = super # rubocop:disable Lint/UselessMethodDefinition

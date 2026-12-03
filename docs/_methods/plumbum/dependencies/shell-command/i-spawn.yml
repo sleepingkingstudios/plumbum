@@ -47,6 +47,6 @@ returns:
   - name: Cuprum::Result
     items:
     - name: nil
-short_description: Spawns a process to run the system command.
+short_description: Spawns a process to run the shell command.
 version: "*"
-checksum: zxGA3DzaIMzeSMDZGswkNw==
+checksum: BGjzZXveIzL/HmA3Wnv5eQ==

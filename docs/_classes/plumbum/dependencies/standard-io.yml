@@ -10,10 +10,6 @@ defined_classes:
 - name: Mock
   slug: mock
 instance_methods:
-- name: color
-  path: plumbum/dependencies/standard-io/i-color
-  slug: color
-  inherited: false
 - name: initialize
   path: plumbum/dependencies/standard-io/i-initialize
   slug: initialize
@@ -32,10 +28,20 @@ instance_methods:
   slug: write-output
   inherited: false
 data_path: plumbum/dependencies/standard-io
+metadata:
+  examples:
+  - name: Reading from STDIN
+    text: input = standard_io.read_input
+  - name: Writing to STDOUT
+    text: |-
+      standard_io.write_output('Enter your name:')
+      standard_io.write_output('> ', newline: false)
+  - name: Writing to STDERR
+    text: standard_io.write_error('Please input a valid name.')
 constructor: true
 direct_subclasses:
 - name: Plumbum::Dependencies::StandardIo::Mock
   slug: mock
   path: plumbum/dependencies/standard-io/mock
 version: "*"
-checksum: qjUYZuzMWgfqwY4Q4B+s7Q==
+checksum: Y+IYKWiGOoHB2gORS7GxQQ==

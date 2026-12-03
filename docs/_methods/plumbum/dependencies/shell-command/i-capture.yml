@@ -47,6 +47,6 @@ returns:
     items:
     - name: Plumbum::Dependencies::ShellCommand::CapturedOutput
       path: plumbum/dependencies/shell-command/captured-output
-short_description: Executes the system command and returns the captured output.
+short_description: Executes the shell command and returns the captured output.
 version: "*"
-checksum: qfrEmB/1tkgtWQieMkz5Rw==
+checksum: E7EgRoD1CC1k2HxJutVmRg==

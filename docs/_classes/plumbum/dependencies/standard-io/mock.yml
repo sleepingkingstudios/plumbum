@@ -6,11 +6,6 @@ files:
 - lib/plumbum/dependencies/standard_io/mock.rb
 parent_path: plumbum/dependencies/standard-io
 short_description: Mock implementation of StandardIo for testing purposes.
-class_methods:
-- name: append_for_read
-  path: plumbum/dependencies/standard-io/mock/c-append-for-read
-  slug: append-for-read
-  inherited: false
 instance_attributes:
 - name: combined_stream
   read: true
@@ -19,10 +14,10 @@ instance_attributes:
   slug: combined-stream
   inherited: false
 instance_methods:
-- name: color
-  path: plumbum/dependencies/standard-io/i-color
-  slug: color
-  inherited: true
+- name: append_for_read
+  path: plumbum/dependencies/standard-io/mock/i-append-for-read
+  slug: append-for-read
+  inherited: false
 - name: error_stream
   path: plumbum/dependencies/standard-io/mock/i-error-stream
   slug: error-stream
@@ -59,4 +54,4 @@ inherited_classes:
   slug: standard-io
   path: plumbum/dependencies/standard-io
 version: "*"
-checksum: HwOYqmYafKZ8RRYYQUrlOg==
+checksum: AAKm01B9/ycr3MpKhHv51A==

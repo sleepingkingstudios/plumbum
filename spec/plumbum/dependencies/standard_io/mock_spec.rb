@@ -7,41 +7,35 @@ RSpec.describe Plumbum::Dependencies::StandardIo::Mock do
 
   let(:constructor_options) { {} }
 
-  describe '.append_for_read' do
-    let(:io) { StringIO.new }
-    let(:message) do
-      'Greetings, starfighter!'
-    end
+  describe '#append_for_read' do
+    let(:message) { 'Greetings, starfighter!' }
 
-    it 'should define the class method' do
-      expect(described_class)
+    it 'should define the method' do
+      expect(mock_io)
         .to respond_to(:append_for_read)
         .with(1).argument
         .and_unlimited_arguments
-        .and_keywords(:io)
     end
 
-    it { expect(described_class.append_for_read(message, io:)).to be io }
+    it { expect(mock_io.append_for_read(message)).to be mock_io }
 
-    it 'should append the string to the stream', :aggregate_failures do
-      expect { described_class.append_for_read(message, io:) }.to(
-        change { io.string.length }.by(message.length + 1)
+    it 'should append the string to the input stream', :aggregate_failures do
+      expect { mock_io.append_for_read(message) }.to(
+        change { mock_io.input_stream.string.length }.by(message.length + 1)
       )
 
-      expect(io.string).to end_with("#{message}\n")
+      expect(mock_io.input_stream.string).to end_with("#{message}\n")
     end
 
     describe 'with a message ending in a newline' do
-      let(:message) do
-        "Greetings, starfighter!\n"
-      end
+      let(:message) { "Greetings, starfighter!\n" }
 
-      it 'should append the string to the stream', :aggregate_failures do
-        expect { described_class.append_for_read(message, io:) }.to(
-          change { io.string.length }.by(message.length)
+      it 'should append the string to the input stream', :aggregate_failures do
+        expect { mock_io.append_for_read(message) }.to(
+          change { mock_io.input_stream.string.length }.by(message.length)
         )
 
-        expect(io.string).to end_with(message)
+        expect(mock_io.input_stream.string).to end_with(message)
       end
     end
 
@@ -56,11 +50,11 @@ RSpec.describe Plumbum::Dependencies::StandardIo::Mock do
       end
 
       it 'should append the string to the stream', :aggregate_failures do
-        expect { described_class.append_for_read(message, io:) }.to(
-          change { io.string.length }.by(message.length + 1)
+        expect { mock_io.append_for_read(message) }.to(
+          change { mock_io.input_stream.string.length }.by(message.length + 1)
         )
 
-        expect(io.string).to end_with("#{message}\n")
+        expect(mock_io.input_stream.string).to end_with("#{message}\n")
       end
     end
 
@@ -79,71 +73,13 @@ RSpec.describe Plumbum::Dependencies::StandardIo::Mock do
           .join
       end
 
-      it 'should append the string to the stream', :aggregate_failures do
-        expect { described_class.append_for_read(*messages, io:) }.to(
-          change { io.string.length }.by(expected.length)
+      it 'should append the strings to the input stream', :aggregate_failures do
+        expect { mock_io.append_for_read(*messages) }.to(
+          change { mock_io.input_stream.string.length }.by(expected.length)
         )
 
-        expect(io.string).to end_with(expected)
+        expect(mock_io.input_stream.string).to end_with(expected)
       end
-    end
-  end
-
-  describe '#color' do
-    let(:text)       { 'Greetings, starfighter!' }
-    let(:color_code) { 0 }
-    let(:expected)   { "\e[#{color_code}m#{text}\e[0m" }
-
-    it { expect(mock_io).to respond_to(:color).with(2).arguments }
-
-    describe 'with color name: an invalid value' do
-      let(:color) { 'octarine' }
-      let(:error_message) do
-        {}.fetch(color)
-      rescue KeyError => exception
-        exception.message
-      end
-
-      it 'should raise an exception' do
-        expect { mock_io.color(text, color) }
-          .to raise_error KeyError, error_message
-      end
-    end
-
-    describe 'with color name: black' do
-      let(:color_code) { 0 }
-
-      it { expect(mock_io.color(text, 'black')).to be == expected }
-    end
-
-    describe 'with color name: blue' do
-      let(:color_code) { 34 }
-
-      it { expect(mock_io.color(text, 'blue')).to be == expected }
-    end
-
-    describe 'with color name: green' do
-      let(:color_code) { 32 }
-
-      it { expect(mock_io.color(text, 'green')).to be == expected }
-    end
-
-    describe 'with color name: purple' do
-      let(:color_code) { 35 }
-
-      it { expect(mock_io.color(text, 'purple')).to be == expected }
-    end
-
-    describe 'with color name: red' do
-      let(:color_code) { 31 }
-
-      it { expect(mock_io.color(text, 'red')).to be == expected }
-    end
-
-    describe 'with color name: yellow' do
-      let(:color_code) { 33 }
-
-      it { expect(mock_io.color(text, 'yellow')).to be == expected }
     end
   end
 
@@ -303,7 +239,7 @@ RSpec.describe Plumbum::Dependencies::StandardIo::Mock do
       let(:raw_input) { "Greetings, programs!\n" }
 
       before(:example) do
-        described_class.append_for_read(raw_input, io: mock_io.input_stream)
+        mock_io.append_for_read(raw_input)
       end
 
       it { expect(mock_io.read_input).to be == raw_input }
