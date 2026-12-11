@@ -20,21 +20,26 @@ module Plumbum::Providers
 
       validate_provider(provider)
 
-      @provider = provider
-      @options  = validate_options(options)
-      @default  = default
+      @provider  = provider
+      @options   = validate_options(options)
+      @default   = default
+      @semaphore = Thread::Mutex.new if default
     end
 
     # @return [Plumbum::Provider] the current provider for the delegate.
     def provider
       return @provider if @provider
 
-      if @default
-        provider = @default.call
+      if default
+        @semaphore.synchronize do
+          provider = @provider || default.call
 
-        validate_provider(provider)
+          validate_provider(provider)
 
-        return @provider = provider
+          @provider = provider
+        end
+
+        return @provider
       end
 
       nil
@@ -71,6 +76,8 @@ module Plumbum::Providers
     end
 
     private
+
+    attr_reader :default
 
     # rubocop:disable-next Naming/PredicatePrefix
     def has_value?(...) = provider&.send(:has_value?, ...) || false

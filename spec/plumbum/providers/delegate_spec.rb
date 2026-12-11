@@ -143,9 +143,7 @@ RSpec.describe Plumbum::Providers::Delegate do
 
         Plumbum::OneProvider.new(:sign, value:)
       end
-      let(:default) do
-        -> { default_provider }
-      end
+      let(:default) { -> { default_provider } }
 
       it { expect(delegate.provider).to be default_provider }
 
@@ -174,6 +172,29 @@ RSpec.describe Plumbum::Providers::Delegate do
         let(:provider) { Plumbum::OneProvider.new(:sign, value:) }
 
         it { expect(delegate.provider).to be provider }
+      end
+
+      context 'when the default is evaluated in multiple threads' do
+        let(:default) do
+          lambda do
+            sleep 1
+
+            value = SecureRandom.uuid
+
+            Plumbum::OneProvider.new(:secret, value:)
+          end
+        end
+
+        it 'should ensure that the same default value is used' do
+          values  = []
+          threads = Array.new(3) do |index|
+            Thread.new { values[index] = delegate.get(:secret) }
+          end
+
+          threads.map(&:join)
+
+          expect(values.uniq.size).to be 1
+        end
       end
     end
   end
