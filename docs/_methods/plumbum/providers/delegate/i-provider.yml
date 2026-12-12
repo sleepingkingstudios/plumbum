@@ -1,0 +1,14 @@
+---
+name: Plumbum::Providers::Delegate#provider
+parent_path: plumbum/providers/delegate
+signature: provider
+slug: provider
+constructor: false
+data_path: plumbum/providers/delegate/i-provider
+returns:
+- description: the current provider for the delegate.
+  type:
+  - name: Plumbum::Provider
+    path: plumbum/provider
+version: "*"
+checksum: 01hwLgotmJ51nlct9gajTg==

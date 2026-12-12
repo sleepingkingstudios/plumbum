@@ -15,6 +15,10 @@ files:
 parent_path: plumbum
 short_description: Dependencies provide a standard interface that abstracts side effects.
 class_methods:
+- name: default_provider
+  path: plumbum/dependencies/c-default-provider
+  slug: default-provider
+  inherited: false
 - name: provider
   path: plumbum/dependencies/c-provider
   slug: provider
@@ -39,4 +43,4 @@ description: |-
   structure that simulates reading and writing files without making any
   changes to the actual file system.
 version: "*"
-checksum: mUJwEoNTBzmYOinAkG2TcA==
+checksum: 32Th4Q1koNIdF7vaD04h3A==

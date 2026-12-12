@@ -5,10 +5,27 @@ signature: provider
 slug: provider
 constructor: false
 data_path: plumbum/dependencies/c-provider
+description: |-
+  The returned provider is a lazy delegator that wraps a multiple provider.
+  If the delegate is used without configuring a specific provider, it will
+  return a default provider with the standard dependency values:
+
+  - `provider.get(:clock)
+  - `provider.get(:file_system)`
+  - `provider.get(:shell_command)`
+  - `provider.get(:standard_io)`
+
+  The delegate can also be configured with a specific provider (for example,
+  a thread-local provider scoped to each test in a test environment). The
+  delegate *must* be configured *before* any of the dependencies are
+  referenced; otherwise, a Plumbum::Errors::ImmutableError will be raised.
 returns:
-- description: the provider for the standard dependencies.
+- description: |-
+    the provider for the standard
+    dependencies.
   type:
-  - name: Plumbum::Provider
-    path: plumbum/provider
+  - name: Plumbum::Providers::Delegate
+    path: plumbum/providers/delegate
+short_description: A provider for the standard dependencies.
 version: "*"
-checksum: HvjDKLiifwB/aJ23JlyaeA==
+checksum: goIDl0NJ/ei6MgH/w1EZMA==

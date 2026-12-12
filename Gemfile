@@ -21,6 +21,7 @@ group :development, :test do
 end
 
 group :docs do
+  gem 'bigdecimal'
   gem 'irb'
   gem 'readline'
 

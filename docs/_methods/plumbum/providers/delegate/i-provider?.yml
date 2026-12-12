@@ -1,0 +1,16 @@
+---
+name: Plumbum::Providers::Delegate#provider?
+parent_path: plumbum/providers/delegate
+signature: provider?
+slug: provider?
+constructor: false
+data_path: plumbum/providers/delegate/i-provider?
+returns:
+- description: |-
+    true if the delegate has a defined provider,
+    otherwise returns false.
+  type:
+  - name: 'true'
+  - name: 'false'
+version: "*"
+checksum: S2LWkOdo2BJEkGHnIQBo2g==

@@ -1,0 +1,11 @@
+---
+name: Plumbum::RSpec::StubProvider.stub_block
+parent_path: plumbum/r-spec/stub-provider
+signature: stub_block(example, provider, key, &block)
+slug: stub-block
+constructor: false
+data_path: plumbum/r-spec/stub-provider/c-stub-block
+metadata:
+  api: private
+version: "*"
+checksum: EqL5adUiBhlIb8tDMgpONw==

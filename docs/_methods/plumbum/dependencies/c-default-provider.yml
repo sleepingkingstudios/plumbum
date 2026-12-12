@@ -1,0 +1,14 @@
+---
+name: Plumbum::Dependencies.default_provider
+parent_path: plumbum/dependencies
+signature: default_provider
+slug: default-provider
+constructor: false
+data_path: plumbum/dependencies/c-default-provider
+returns:
+- description: a provider for the standard dependencies.
+  type:
+  - name: Plumbum::ManyProvider
+    path: plumbum/many-provider
+version: "*"
+checksum: N0GQMdWEF2K29EGvKyR7bA==
