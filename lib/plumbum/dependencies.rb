@@ -19,16 +19,46 @@ module Plumbum
     autoload :ShellCommand, 'plumbum/dependencies/shell_command'
     autoload :StandardIo,   'plumbum/dependencies/standard_io'
 
-    # @return [Plumbum::Provider] the provider for the standard dependencies.
+    @semaphore = Thread::Mutex.new
+
+    # @return [Plumbum::ManyProvider] a provider for the standard dependencies.
+    def self.default_provider
+      @semaphore.synchronize do
+        @default_provider ||= Plumbum::ManyProvider.new(
+          values: {
+            clock:         Clock.new,
+            file_system:   FileSystem.new,
+            shell_command: ShellCommand.new,
+            standard_io:   StandardIo.new
+          }
+        )
+      end
+    end
+
+    # A provider for the standard dependencies.
+    #
+    # The returned provider is a lazy delegator that wraps a multiple provider.
+    # If the delegate is used without configuring a specific provider, it will
+    # return a default provider with the standard dependency values:
+    #
+    # - `provider.get(:clock)
+    # - `provider.get(:file_system)`
+    # - `provider.get(:shell_command)`
+    # - `provider.get(:standard_io)`
+    #
+    # The delegate can also be configured with a specific provider (for example,
+    # a thread-local provider scoped to each test in a test environment). The
+    # delegate *must* be configured *before* any of the dependencies are
+    # referenced; otherwise, a Plumbum::Errors::ImmutableError will be raised.
+    #
+    # @return [Plumbum::Providers::Delegate] the provider for the standard
+    #   dependencies.
     def self.provider
-      @provider ||= Plumbum::ManyProvider.new(
-        values: {
-          clock:         Clock.new,
-          file_system:   FileSystem.new,
-          shell_command: ShellCommand.new,
-          standard_io:   StandardIo.new
-        }
-      )
+      @semaphore.synchronize do
+        @provider ||= Plumbum::Providers::Delegate.new(write_once: true) do
+          Plumbum::Dependencies.default_provider
+        end
+      end
     end
   end
 end
