@@ -1,7 +1,7 @@
 ---
 name: Plumbum::RSpec::StubProvider::ClassMethods#stub_provider
 parent_path: plumbum/r-spec/stub-provider/class-methods
-signature: stub_provider(provider, key, value)
+signature: stub_provider(...)
 slug: stub-provider
 constructor: false
 data_path: plumbum/r-spec/stub-provider/class-methods/i-stub-provider
@@ -34,4 +34,4 @@ returns:
 short_description: Stubs the value of a specific key for a provider for the current
   spec.
 version: "*"
-checksum: klpFykAPraUaXXjaWmRdnw==
+checksum: n3J/83sdT+LOMLWOArdkpA==

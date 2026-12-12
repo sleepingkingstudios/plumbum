@@ -1,0 +1,27 @@
+---
+name: Plumbum::Providers::Delegate#initialize
+parent_path: plumbum/providers/delegate
+signature: initialize(provider = nil, **options, &default)
+slug: initialize
+constructor: true
+data_path: plumbum/providers/delegate/i-initialize
+params:
+- description: |-
+    the initial provider for the
+    delegate.
+  name: provider
+  type:
+  - name: Plumbum::Provider
+    path: plumbum/provider
+  - name: nil
+  default: nil
+- description: additional options for the provider.
+  name: options
+  type:
+  - name: Hash
+returns:
+- description: a new instance of Delegate
+  type:
+  - name: Delegate
+version: "*"
+checksum: u4+dP1EhBl/OFnH6s/R41w==

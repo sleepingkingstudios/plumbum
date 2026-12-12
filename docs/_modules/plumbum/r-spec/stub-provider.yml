@@ -8,6 +8,14 @@ parent_path: plumbum/r-spec
 short_description: Helper methods for stubbing the values of Plumbum providers in
   RSpec tests.
 class_methods:
+- name: stub_block
+  path: plumbum/r-spec/stub-provider/c-stub-block
+  slug: stub-block
+  inherited: false
+- name: stub_value
+  path: plumbum/r-spec/stub-provider/c-stub-value
+  slug: stub-value
+  inherited: false
 - name: validate_key
   path: plumbum/r-spec/stub-provider/c-validate-key
   slug: validate-key
@@ -25,4 +33,4 @@ extended_modules:
 - name: SleepingKingStudios::Tools::Toolbox::Mixin
   slug: mixin
 version: "*"
-checksum: RPs2W2QhWKgwiX1VrSSqZw==
+checksum: "/OHrKK0vGszfHlwbX+GDPw=="

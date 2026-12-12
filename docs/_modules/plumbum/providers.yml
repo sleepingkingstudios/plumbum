@@ -6,9 +6,13 @@ files:
 - lib/plumbum/providers.rb
 - lib/plumbum/providers/lazy.rb
 - lib/plumbum/providers/plural.rb
+- lib/plumbum/providers/delegate.rb
 - lib/plumbum/providers/singular.rb
 parent_path: plumbum
 short_description: Namespace for Provider implementations.
+defined_classes:
+- name: Delegate
+  slug: delegate
 defined_modules:
 - name: Lazy
   slug: lazy
@@ -18,4 +22,4 @@ defined_modules:
   slug: singular
 data_path: plumbum/providers
 version: "*"
-checksum: 9ta2atnPQNJt/+I195jqKA==
+checksum: 7lsV0dC5xlEgsXMxtAm0xw==

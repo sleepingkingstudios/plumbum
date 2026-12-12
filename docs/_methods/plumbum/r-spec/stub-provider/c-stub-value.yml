@@ -1,0 +1,11 @@
+---
+name: Plumbum::RSpec::StubProvider.stub_value
+parent_path: plumbum/r-spec/stub-provider
+signature: stub_value(example, provider, key, value)
+slug: stub-value
+constructor: false
+data_path: plumbum/r-spec/stub-provider/c-stub-value
+metadata:
+  api: private
+version: "*"
+checksum: cvpTj/W7Q7AHHslWuZTF6Q==
