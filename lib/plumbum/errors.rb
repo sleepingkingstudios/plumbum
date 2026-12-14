@@ -17,5 +17,7 @@ module Plumbum
       'plumbum/errors/shell_command_failure'
     autoload :ScopeAlreadyInitializedError,
       'plumbum/errors/scope_already_initialized_error'
+    autoload :ScopeNotInitializedError,
+      'plumbum/errors/scope_not_initialized_error'
   end
 end
