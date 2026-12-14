@@ -157,7 +157,7 @@ module Plumbum::RSpec::Deferred
           it { expect(subject.get(invalid_key.to_sym)).to be nil }
         end
 
-        describe 'with a valid String', :aggregate_failures do
+        describe 'with a valid String' do
           it 'should return the value' do
             valid_pairs.each do |key, value|
               expect(subject.get(key.to_s)).to be value
@@ -165,7 +165,7 @@ module Plumbum::RSpec::Deferred
           end
         end
 
-        describe 'with a valid Symbol', :aggregate_failures do
+        describe 'with a valid Symbol' do
           it 'should return the value' do
             valid_pairs.each do |key, value|
               expect(subject.get(key.to_sym)).to be value
@@ -198,7 +198,7 @@ module Plumbum::RSpec::Deferred
           it { expect(subject.has?(invalid_key.to_sym)).to be false }
         end
 
-        describe 'with a valid String', :aggregate_failures do
+        describe 'with a valid String' do
           it 'should return true' do
             valid_pairs.each_key do |key|
               expect(subject.has?(key.to_s)).to be true
@@ -206,7 +206,7 @@ module Plumbum::RSpec::Deferred
           end
         end
 
-        describe 'with a valid Symbol', :aggregate_failures do
+        describe 'with a valid Symbol' do
           it 'should return true' do
             valid_pairs.each_key do |key|
               expect(subject.has?(key.to_sym)).to be true
@@ -328,7 +328,7 @@ module Plumbum::RSpec::Deferred
         let(:invalid_key)   { defined?(super()) ? super() : :invalid }
         let(:changed_value) { Object.new.freeze }
 
-        describe 'with an invalid String', :aggregate_failures do
+        describe 'with an invalid String' do
           let(:error_message) do
             "invalid key #{invalid_key.to_s.inspect} for #{provider.class}"
           end
@@ -339,7 +339,7 @@ module Plumbum::RSpec::Deferred
           end
         end
 
-        describe 'with an invalid Symbol', :aggregate_failures do
+        describe 'with an invalid Symbol' do
           let(:error_message) do
             "invalid key #{invalid_key.to_s.inspect} for #{provider.class}"
           end
@@ -350,7 +350,7 @@ module Plumbum::RSpec::Deferred
           end
         end
 
-        describe 'with an valid String', :aggregate_failures do
+        describe 'with an valid String' do
           let(:error_message) do
             "unable to change immutable value for #{provider.class} with key " \
               "#{valid_keys.first.to_s.inspect}"
@@ -364,7 +364,7 @@ module Plumbum::RSpec::Deferred
           end
         end
 
-        describe 'with an valid Symbol', :aggregate_failures do
+        describe 'with an valid Symbol' do
           let(:error_message) do
             "unable to change immutable value for #{provider.class} with key " \
               "#{valid_keys.first.to_s.inspect}"
@@ -411,7 +411,7 @@ module Plumbum::RSpec::Deferred
         context 'when initialized with read_only: false' do
           let(:options) { super().merge(read_only: false) }
 
-          describe 'with an invalid String', :aggregate_failures do
+          describe 'with an invalid String' do
             let(:error_message) do
               "invalid key #{invalid_key.to_s.inspect} for #{provider.class}"
             end
@@ -422,7 +422,7 @@ module Plumbum::RSpec::Deferred
             end
           end
 
-          describe 'with an invalid Symbol', :aggregate_failures do
+          describe 'with an invalid Symbol' do
             let(:error_message) do
               "invalid key #{invalid_key.to_s.inspect} for #{provider.class}"
             end
@@ -433,7 +433,7 @@ module Plumbum::RSpec::Deferred
             end
           end
 
-          describe 'with an valid String', :aggregate_failures do
+          describe 'with an valid String' do
             it 'should update the value' do
               valid_keys.each do |valid_key|
                 expect { provider.set(valid_key.to_s, changed_value) }.to(
@@ -443,7 +443,7 @@ module Plumbum::RSpec::Deferred
             end
           end
 
-          describe 'with an valid Symbol', :aggregate_failures do
+          describe 'with an valid Symbol' do
             it 'should update the value' do
               valid_keys.each do |valid_key|
                 expect { provider.set(valid_key.to_sym, changed_value) }.to(
@@ -482,21 +482,21 @@ module Plumbum::RSpec::Deferred
 
             before(:example) { provider.freeze }
 
-            describe 'with an invalid String', :aggregate_failures do
+            describe 'with an invalid String' do
               it 'should raise an exception' do
                 expect { provider.set(invalid_key.to_s, changed_value) }
                   .to raise_error FrozenError, error_message
               end
             end
 
-            describe 'with an invalid Symbol', :aggregate_failures do
+            describe 'with an invalid Symbol' do
               it 'should raise an exception' do
                 expect { provider.set(invalid_key.to_sym, changed_value) }
                   .to raise_error FrozenError, error_message
               end
             end
 
-            describe 'with an valid String', :aggregate_failures do
+            describe 'with an valid String' do
               it 'should raise an exception' do
                 valid_keys.each do |valid_key|
                   expect { provider.set(valid_key.to_s, changed_value) }
@@ -505,7 +505,7 @@ module Plumbum::RSpec::Deferred
               end
             end
 
-            describe 'with an valid Symbol', :aggregate_failures do
+            describe 'with an valid Symbol' do
               it 'should raise an exception' do
                 valid_keys.each do |valid_key|
                   expect { provider.set(valid_key.to_sym, changed_value) }
@@ -522,7 +522,7 @@ module Plumbum::RSpec::Deferred
           let(:mutable_key)   { mutable_keys.first }
           let(:immutable_key) { (valid_keys - mutable_keys).first }
 
-          describe 'with an invalid String', :aggregate_failures do
+          describe 'with an invalid String' do
             let(:error_message) do
               "invalid key #{invalid_key.to_s.inspect} for #{provider.class}"
             end
@@ -533,7 +533,7 @@ module Plumbum::RSpec::Deferred
             end
           end
 
-          describe 'with an invalid Symbol', :aggregate_failures do
+          describe 'with an invalid Symbol' do
             let(:error_message) do
               "invalid key #{invalid_key.to_s.inspect} for #{provider.class}"
             end
@@ -613,7 +613,7 @@ module Plumbum::RSpec::Deferred
         let(:invalid_key)   { defined?(super()) ? super() : :invalid }
         let(:changed_value) { Object.new.freeze }
 
-        describe 'with an invalid String', :aggregate_failures do
+        describe 'with an invalid String' do
           let(:error_message) do
             "invalid key #{invalid_key.to_s.inspect} for #{provider.class}"
           end
@@ -624,7 +624,7 @@ module Plumbum::RSpec::Deferred
           end
         end
 
-        describe 'with an invalid Symbol', :aggregate_failures do
+        describe 'with an invalid Symbol' do
           let(:error_message) do
             "invalid key #{invalid_key.to_s.inspect} for #{provider.class}"
           end
@@ -635,7 +635,7 @@ module Plumbum::RSpec::Deferred
           end
         end
 
-        describe 'with an valid String', :aggregate_failures do
+        describe 'with an valid String' do
           let(:error_message) do
             "unable to change immutable value for #{provider.class} with key " \
               "#{valid_key.to_s.inspect}"
@@ -647,7 +647,7 @@ module Plumbum::RSpec::Deferred
           end
         end
 
-        describe 'with a valid Symbol', :aggregate_failures do
+        describe 'with a valid Symbol' do
           let(:error_message) do
             "unable to change immutable value for #{provider.class} with key " \
               "#{valid_key.to_s.inspect}"
@@ -664,7 +664,7 @@ module Plumbum::RSpec::Deferred
         context 'when initialized with read_only: false' do
           let(:options) { super().merge(read_only: false) }
 
-          describe 'with an invalid String', :aggregate_failures do
+          describe 'with an invalid String' do
             let(:error_message) do
               "invalid key #{invalid_key.to_s.inspect} for #{provider.class}"
             end
@@ -675,7 +675,7 @@ module Plumbum::RSpec::Deferred
             end
           end
 
-          describe 'with an invalid Symbol', :aggregate_failures do
+          describe 'with an invalid Symbol' do
             let(:error_message) do
               "invalid key #{invalid_key.to_s.inspect} for #{provider.class}"
             end
@@ -686,7 +686,7 @@ module Plumbum::RSpec::Deferred
             end
           end
 
-          describe 'with an valid String', :aggregate_failures do
+          describe 'with an valid String' do
             it 'should update the value' do
               expect { provider.set(valid_key.to_s, changed_value) }.to(
                 change { provider.get(valid_key) }.to(be == changed_value)
@@ -694,7 +694,7 @@ module Plumbum::RSpec::Deferred
             end
           end
 
-          describe 'with an valid Symbol', :aggregate_failures do
+          describe 'with an valid Symbol' do
             it 'should update the value' do
               expect { provider.set(valid_key.to_sym, changed_value) }.to(
                 change { provider.get(valid_key) }.to(be == changed_value)
@@ -709,28 +709,28 @@ module Plumbum::RSpec::Deferred
 
             before(:example) { provider.freeze }
 
-            describe 'with an invalid String', :aggregate_failures do
+            describe 'with an invalid String' do
               it 'should raise an exception' do
                 expect { provider.set(invalid_key.to_s, changed_value) }
                   .to raise_error FrozenError, error_message
               end
             end
 
-            describe 'with an invalid Symbol', :aggregate_failures do
+            describe 'with an invalid Symbol' do
               it 'should raise an exception' do
                 expect { provider.set(invalid_key.to_sym, changed_value) }
                   .to raise_error FrozenError, error_message
               end
             end
 
-            describe 'with a valid String', :aggregate_failures do
+            describe 'with a valid String' do
               it 'should raise an exception' do
                 expect { provider.set(valid_key.to_s, changed_value) }
                   .to raise_error FrozenError, error_message
               end
             end
 
-            describe 'with a valid Symbol', :aggregate_failures do
+            describe 'with a valid Symbol' do
               it 'should raise an exception' do
                 expect { provider.set(valid_key.to_sym, changed_value) }
                   .to raise_error FrozenError, error_message
@@ -742,7 +742,7 @@ module Plumbum::RSpec::Deferred
         context 'when initialized with write_once: true' do
           let(:options) { super().merge(write_once: true) }
 
-          describe 'with an invalid String', :aggregate_failures do
+          describe 'with an invalid String' do
             let(:error_message) do
               "invalid key #{invalid_key.to_s.inspect} for #{provider.class}"
             end
@@ -753,7 +753,7 @@ module Plumbum::RSpec::Deferred
             end
           end
 
-          describe 'with an invalid Symbol', :aggregate_failures do
+          describe 'with an invalid Symbol' do
             let(:error_message) do
               "invalid key #{invalid_key.to_s.inspect} for #{provider.class}"
             end
@@ -765,7 +765,7 @@ module Plumbum::RSpec::Deferred
           end
 
           if mutable_value
-            describe 'with an valid String', :aggregate_failures do
+            describe 'with an valid String' do
               it 'should update the value' do
                 expect { provider.set(valid_key.to_s, changed_value) }.to(
                   change { provider.get(valid_key) }.to(be == changed_value)
@@ -773,7 +773,7 @@ module Plumbum::RSpec::Deferred
               end
             end
 
-            describe 'with an valid Symbol', :aggregate_failures do
+            describe 'with an valid Symbol' do
               it 'should update the value' do
                 expect { provider.set(valid_key.to_sym, changed_value) }.to(
                   change { provider.get(valid_key) }.to(be == changed_value)
@@ -781,7 +781,7 @@ module Plumbum::RSpec::Deferred
               end
             end
           else
-            describe 'with an valid String', :aggregate_failures do
+            describe 'with an valid String' do
               let(:error_message) do
                 "unable to change immutable value for #{provider.class} " \
                   "with key #{valid_key.to_s.inspect}"
@@ -793,7 +793,7 @@ module Plumbum::RSpec::Deferred
               end
             end
 
-            describe 'with a valid Symbol', :aggregate_failures do
+            describe 'with a valid Symbol' do
               let(:error_message) do
                 "unable to change immutable value for #{provider.class} " \
                   "with key #{valid_key.to_s.inspect}"
@@ -813,28 +813,28 @@ module Plumbum::RSpec::Deferred
 
             before(:example) { provider.freeze }
 
-            describe 'with an invalid String', :aggregate_failures do
+            describe 'with an invalid String' do
               it 'should raise an exception' do
                 expect { provider.set(invalid_key.to_s, changed_value) }
                   .to raise_error FrozenError, error_message
               end
             end
 
-            describe 'with an invalid Symbol', :aggregate_failures do
+            describe 'with an invalid Symbol' do
               it 'should raise an exception' do
                 expect { provider.set(invalid_key.to_sym, changed_value) }
                   .to raise_error FrozenError, error_message
               end
             end
 
-            describe 'with a valid String', :aggregate_failures do
+            describe 'with a valid String' do
               it 'should raise an exception' do
                 expect { provider.set(valid_key.to_s, changed_value) }
                   .to raise_error FrozenError, error_message
               end
             end
 
-            describe 'with a valid Symbol', :aggregate_failures do
+            describe 'with a valid Symbol' do
               it 'should raise an exception' do
                 expect { provider.set(valid_key.to_sym, changed_value) }
                   .to raise_error FrozenError, error_message

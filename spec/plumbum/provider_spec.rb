@@ -99,7 +99,7 @@ RSpec.describe Plumbum::Provider do
       let(:invalid_key) { :invalid }
       let(:value)       { Object.new.freeze }
 
-      describe 'with an invalid String', :aggregate_failures do
+      describe 'with an invalid String' do
         let(:error_message) do
           "invalid key #{invalid_key.to_s.inspect} for #{provider.class}"
         end
@@ -110,7 +110,7 @@ RSpec.describe Plumbum::Provider do
         end
       end
 
-      describe 'with an invalid Symbol', :aggregate_failures do
+      describe 'with an invalid Symbol' do
         let(:error_message) do
           "invalid key #{invalid_key.to_s.inspect} for #{provider.class}"
         end
@@ -121,7 +121,7 @@ RSpec.describe Plumbum::Provider do
         end
       end
 
-      describe 'with an valid String', :aggregate_failures do
+      describe 'with an valid String' do
         let(:error_message) do
           "unable to change immutable value for #{provider.class} with key " \
             '"option"'
@@ -133,7 +133,7 @@ RSpec.describe Plumbum::Provider do
         end
       end
 
-      describe 'with a valid Symbol', :aggregate_failures do
+      describe 'with a valid Symbol' do
         let(:error_message) do
           "unable to change immutable value for #{provider.class} with key " \
             '"option"'
@@ -158,7 +158,7 @@ RSpec.describe Plumbum::Provider do
           end
         end
 
-        describe 'with an valid String', :aggregate_failures do
+        describe 'with an valid String' do
           it { expect(provider.set('option', value)).to be == value }
 
           it 'should update the value' do
@@ -168,7 +168,7 @@ RSpec.describe Plumbum::Provider do
           end
         end
 
-        describe 'with an valid Symbol', :aggregate_failures do
+        describe 'with an valid Symbol' do
           it { expect(provider.set('option', value)).to be == value }
 
           it 'should update the value' do
