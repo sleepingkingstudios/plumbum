@@ -131,7 +131,7 @@ module Plumbum::RSpec::Deferred
     # - #invalid_key: An example key that does not match the provider. The
     #   default value is :invalid.
     deferred_examples 'should implement the Provider interface' \
-    do |has_options: true|
+    do |default_accessors: true, has_options: true|
       include RSpec::SleepingKingStudios::Deferred::Dependencies
 
       depends_on :valid_pairs,
@@ -149,12 +149,14 @@ module Plumbum::RSpec::Deferred
 
         include_deferred 'should validate the key'
 
-        describe 'with an invalid String' do
-          it { expect(subject.get(invalid_key.to_s)).to be nil }
-        end
+        if default_accessors
+          describe 'with an invalid String' do
+            it { expect(subject.get(invalid_key.to_s)).to be nil }
+          end
 
-        describe 'with an invalid Symbol' do
-          it { expect(subject.get(invalid_key.to_sym)).to be nil }
+          describe 'with an invalid Symbol' do
+            it { expect(subject.get(invalid_key.to_sym)).to be nil }
+          end
         end
 
         describe 'with a valid String' do
