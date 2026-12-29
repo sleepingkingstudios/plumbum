@@ -7,7 +7,7 @@ gemspec
 gem 'sleeping_king_studios-tasks', '~> 0.4', '>= 0.4.1'
 
 group :development, :test do
-  gem 'byebug', '~> 11.1'
+  gem 'byebug', '>= 12.0', '< 14'
 
   gem 'cuprum-cli', '~> 0.2'
 
@@ -24,6 +24,10 @@ group :docs do
   gem 'bigdecimal'
   gem 'irb'
   gem 'readline'
+
+  if RUBY_VERSION >= '4.1'
+    gem 'eventmachine', git: 'https://github.com/eventmachine/eventmachine'
+  end
 
   gem 'jekyll', '~> 4.4'
   gem 'jekyll-theme-dinky', '~> 0.2'
