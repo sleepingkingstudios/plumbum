@@ -11,6 +11,8 @@ module Plumbum::RSpec
 
     # Class methods to extend when including StubProvider.
     module ClassMethods
+      # @overload stub_provider(provider, key, value = nil, &)
+      #
       # (see Plumbum::RSpec::StubProvider#stub_provider)
       def stub_provider(...)
         before(:example) { stub_provider(...) }
